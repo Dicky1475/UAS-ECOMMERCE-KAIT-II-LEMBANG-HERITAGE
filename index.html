@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lembang Heritage - Oleh-oleh Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span class="lang-text" data-id="📍 Oleh-oleh Khas Lembang Premium" data-en="📍 Premium Lembang Souvenirs">📍 Oleh-oleh Khas Lembang Premium</span>
+        </div>
+        <div class="top-bar-right">
+            <button onclick="toggleBahasa()" class="btn-lang">🌐 ID / EN</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo" onclick="pindahHalaman('tentang')" style="cursor:pointer; display:flex; align-items:center; gap:10px;">
+            <img src="img/Logo.png" alt="Logo Lembang Heritage" style="height: 45px; object-fit: contain;">
+            <h1 style="margin:0;" class="lang-text" data-id="Lembang Heritage" data-en="Lembang Heritage">Lembang Heritage</h1>
+        </div>
+        <nav>
+            <a href="#" onclick="pindahHalaman('katalog')"><span class="lang-text" data-id="Katalog Produk" data-en="Product Catalog">Katalog Produk</span></a>
+            <a href="#" onclick="pindahHalaman('tentang')"><span class="lang-text" data-id="Tentang Kami" data-en="About Us">Tentang Kami</span></a>
+            <a href="#" onclick="pindahHalaman('keranjang')"><span class="lang-text" data-id="Keranjang" data-en="Cart">Keranjang</span> (<span id="badge-cart">0</span>)</a>
+            <a href="#" onclick="cekLoginStatus('user')"><span class="lang-text" data-id="Profil Saya" data-en="My Profile">Profil Saya</span></a>
+            <a href="#" onclick="cekLoginStatus('admin')" class="btn-admin"><span class="lang-text" data-id="Dasbor Admin" data-en="Admin Dashboard">Dasbor Admin</span></a>
+            <a href="#" id="navLoginBtn" onclick="tanganiLoginLogout()"><span class="lang-text" data-id="Masuk" data-en="Login">Masuk</span></a>
+        </nav>
+    </header>
+
+ 
+    <main id="halaman-tentang" class="halaman aktif">
+        <section id="hero">
+            <h2 class="lang-text" data-id="Cita Rasa Autentik Lembang" data-en="Authentic Taste of Lembang">Cita Rasa Autentik Lembang</h2>
+            <p class="lang-text" data-id="Bawa pulang kelezatan olahan susu segar dan camilan tradisional premium langsung ke rumah Anda." data-en="Bring home the deliciousness of fresh dairy products and premium traditional snacks right to your door.">Bawa pulang kelezatan olahan susu segar dan camilan tradisional premium langsung ke rumah Anda.</p>
+        </section>
+        
+        <section class="container">
+            <div class="card-layout" style="text-align: center;">
+                <h2 class="lang-text" data-id="Tentang Lembang Heritage" data-en="About Lembang Heritage">Tentang Lembang Heritage</h2>
+                <p class="lang-text" data-id="Lembang Heritage didirikan dengan misi mendukung UMKM lokal dan membawa cita rasa asli ke Nusantara." data-en="Lembang Heritage was founded to support local SMEs and bring authentic taste to the country."><strong>Lembang Heritage</strong> didirikan dengan misi mendukung UMKM lokal dan membawa cita rasa asli ke Nusantara.</p>
+                <button onclick="pindahHalaman('katalog')" class="btn-primary" style="margin-top: 25px; font-size: 1.1rem; padding: 15px 30px;">
+                    🛍️ <span class="lang-text" data-id="Mulai Belanja" data-en="Start Shopping">Mulai Belanja</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+ 
+    <main id="halaman-login" class="halaman container">
+        <div class="card-layout" style="max-width: 400px; margin: 0 auto; text-align: center;">
+            <h2 class="lang-text" data-id="Masuk ke Akun" data-en="Login to Account">Masuk ke Akun</h2>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">Hint: admin/123 atau user/123</p>
+            <form id="form-login" style="text-align: left;">
+                <label>Username</label>
+                <input type="text" id="login-username" required placeholder="admin atau user" style="width: 100%; padding: 10px; margin-bottom: 15px;">
+                <label>Password</label>
+                <input type="password" id="login-password" required placeholder="123" style="width: 100%; padding: 10px; margin-bottom: 15px;">
+                <button type="submit" class="btn-primary" style="width: 100%;"><span class="lang-text" data-id="Masuk Sekarang" data-en="Login Now">Masuk Sekarang</span></button>
+            </form>
+        </div>
+    </main>
+
+  
+    <main id="halaman-katalog" class="halaman container">
+        <div class="filter-container">
+            <input type="text" id="search-input" placeholder="Cari oleh-oleh...">
+            <select id="kategori-select">
+                <option value="semua">Semua Kategori</option>
+                <option value="susu">Olahan Susu</option>
+                <option value="camilan">Camilan Tradisional</option>
+                <option value="minuman">Minuman Khas</option>
+            </select>
+        </div>
+        <div class="product-grid" id="daftar-produk"></div>
+    </main>
+
+  
+    <main id="halaman-keranjang" class="halaman container">
+        <div class="split-layout">
+            <div class="card-layout">
+                <h2 class="lang-text" data-id="Isi Keranjang Belanja" data-en="Shopping Cart">Isi Keranjang Belanja</h2>
+                <div id="cart-items"></div>
+                <h3 style="margin-top:20px; text-align:right; color:#284433;">Total: <span id="cart-total">Rp 0</span></h3>
+            </div>
+            
+            <div class="card-layout">
+                <h2 class="lang-text" data-id="Informasi Pembayaran" data-en="Payment Information">Informasi Pembayaran</h2>
+                <form id="form-checkout">
+                    <label>Nama Lengkap (Sesuai KTP)</label>
+                    <input type="text" id="nama-pembeli" required placeholder="Contoh: Budi Santoso">
+                    
+                    <label>Alamat Lengkap</label>
+                    <textarea id="alamat-pembeli" required placeholder="Jalan, RT/RW, Kecamatan, Kota"></textarea>
+                    
+                    <label class="lang-text" data-id="Metode Pengiriman" data-en="Delivery Method">Metode Pengiriman</label>
+                    <select id="metode-pengiriman" style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius:8px; border:1px solid #e5e5e0;">
+                        <option value="Kirim ke Alamat">Kirim ke Alamat (Delivery)</option>
+                        <option value="Ambil di Toko (Pick Up)">Ambil di Toko (Pick Up)</option>
+                    </select>
+
+                    <label>Pilih Metode Pembayaran</label>
+                    <select id="metode-bayar" style="width: 100%; padding: 12px; border-radius:8px; border:1px solid #e5e5e0;">
+                        <option value="Transfer BCA">Transfer Bank (BCA)</option>
+                        <option value="GoPay">GoPay / QRIS</option>
+                        <option value="Virtual Account Mandiri">Virtual Account Mandiri</option>
+                    </select>
+
+                    <button type="submit" class="btn-primary" style="margin-top:20px; width:100%;">Bayar Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+ 
+    <main id="halaman-user" class="halaman container">
+        <div class="card-layout">
+            <h2 class="lang-text" data-id="Profil Pelanggan" data-en="Customer Profile">Profil Pelanggan</h2>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            <h3 class="lang-text" data-id="Riwayat Pesanan Anda" data-en="Your Order History">Riwayat Pesanan Anda</h3>
+            <div id="user-riwayat-pesanan" style="margin-top: 15px;"></div>
+        </div>
+    </main>
+
+
+    <main id="halaman-admin" class="halaman container">
+        <div class="card-layout" style="margin-bottom: 20px;">
+            <h2 class="lang-text" data-id="Dasbor Admin - Lembang Heritage" data-en="Admin Dashboard - Lembang Heritage">🛠️ Dasbor Admin - Lembang Heritage</h2>
+            <p>Kelola stok masuk dan pantau grafik penjualan di sini.</p>
+        </div>
+
+        <div class="split-layout">
+       
+            <div class="card-layout">
+                <h3 class="lang-text" data-id="Grafik Penjualan" data-en="Sales Chart">Grafik Penjualan</h3>
+                <canvas id="grafikPenjualan" width="400" height="250" style="margin-top: 15px;"></canvas>
+            </div>
+            
+          
+            <div class="card-layout">
+                <h3 class="lang-text" data-id="Kelola Stok Produk" data-en="Manage Product Stock">📦 Tambah / Update Stok Produk</h3>
+                <form id="form-tambah-stok" style="margin-top: 15px;">
+                    <label>Pilih Produk</label>
+                    <select id="pilih-produk-stok" style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius:5px; border:1px solid #ccc;"></select>
+                    
+                    <label>Jumlah Barang Masuk</label>
+                    <input type="number" id="jumlah-stok-tambah" placeholder="Misal: 50" required min="1" style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius:5px; border:1px solid #ccc;">
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%;">Perbarui Stok</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card-layout">
+            <h3 class="lang-text" data-id="Data Pesanan Masuk" data-en="Incoming Orders Data">Data Pesanan Masuk</h3>
+            <div class="table-responsive" style="margin-top: 15px;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID Pesanan</th>
+                            <th>Tanggal</th>
+                            <th>Nama</th>
+                            <th>Pengiriman</th>
+                            <th>Total Nilai</th>
+                            <th>Metode Bayar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-pesanan-admin"></tbody>
+                </table>
+            </div>
+            <button onclick="bersihkanDataAdmin()" style="margin-top:20px; background:#c1121f; color:white; border:none; padding:10px 15px; border-radius:5px; cursor:pointer;">Hapus Semua Data Pesanan</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 style="color: white; margin-bottom: 15px;">🥛 Lembang Heritage</h3>
+                <p>Membawa kelezatan olahan susu segar dan camilan tradisional premium langsung ke rumah Anda. Mendukung UMKM lokal Lembang sejak 2026.</p>
+            </div>
+            <div class="footer-section">
+                <h3 style="color: white; margin-bottom: 15px;">Hubungi Kami</h3>
+                <p>📍 Jl. Raya Lembang No. 123, Kabupaten Bandung Barat, Jawa Barat</p>
+                <p>📞 WhatsApp: <a href="https://wa.me/6283819811475" target="_blank" style="color: #d4a373; text-decoration: none; font-weight: bold;">+62 812-3456-7890</a></p>
+                <p>✉️ Email: <a href="mailto:halo@lembangheritage.com" style="color: #a3b1a8; text-decoration: none;">halo@lembangheritage.com</a></p>
+            </div>
+        </div>
+        <div style="margin-top: 30px; border-top: 1px solid #284433; padding-top: 20px; text-align: center;">
+            <p>&copy; 2026 Lembang Heritage. oleh Dicky Firmansyah</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
